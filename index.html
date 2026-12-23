@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ونس Care، تمريض منزلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10333a;--teal:#0f6b66;--tint:#e3f0ee;--bg:#f4f7f7;--card:#fff;--line:#d3e0df;--mute:#4d6468;--amber:#8a4b08;--red:#a8251b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+h1,h2,h3{font-family:Alexandria,'IBM Plex Sans Arabic',Tahoma,sans-serif;line-height:1.4;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(27px,6.5vw,44px)}h2{font-size:22px;margin-top:44px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #d98e04;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:380px){nav{width:100%}nav button{flex:1;min-width:0;justify-content:center;padding:4px}nav svg{display:none}.chips{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1000px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font:700 21px Alexandria,Tahoma;margin-inline-end:auto;display:flex;gap:8px;align-items:center}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{display:flex;gap:4px;background:var(--tint);border-radius:12px;padding:4px}
+nav button{border:0;background:none;border-radius:9px;padding:6px 12px;min-height:44px;cursor:pointer;display:flex;gap:6px;align-items:center}
+nav button[aria-pressed=true]{background:var(--teal);color:#fff;font-weight:700}
+main{max-width:1000px;margin:auto;padding:20px 16px 90px}
+.demo{background:#fdf1d8;color:#5b3d05;margin:0;padding:6px 16px;text-align:center;font-size:14px}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:12px;border:1.5px solid var(--teal);background:var(--teal);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--teal)}
+.btn.warn{border-color:var(--red);background:var(--card);color:var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+textarea{min-height:80px}
+label{display:block;font-weight:500;font-size:15px}
+.err{color:var(--red);font-size:14px;margin:2px 0 0;min-height:0}
+[aria-invalid=true]{border-color:var(--red)}
+.mute{color:var(--mute)}
+#toast{position:fixed;bottom:16px;inset-inline:16px;max-width:420px;margin:auto;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;text-align:center;z-index:9}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 12h3l1.5-2.5 2 5L15 12h2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6M9 10h6M9 14h6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M12 11v6M9 14h6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></symbol>
+<symbol id="i-drip" viewBox="0 0 24 24"><path d="M8 3h8v9a4 4 0 0 1-8 0zM8 8h8M12 16v5"/></symbol>
+<symbol id="i-band" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-40 12 12)"/><path d="M11 11h.1M13 13h.1"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 3 1-2 2-4 1-8z"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+<symbol id="i-elder" viewBox="0 0 24 24"><circle cx="11" cy="5" r="2"/><path d="M10 8l-2 6 4 2 1 5M8 14l-2 7M12 11l5 2M17 13v8"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-5M3 21h18"/></symbol>
+</svg>
+<header><div class="bar">
+<span class="brand"><svg class="i" style="color:var(--teal)"><use href="#i-heart"/></svg>ونس Care</span>
+</div></header>
+<main>
+<section id="family">
+<style>
+.hero{display:grid;gap:24px;align-items:start;grid-template-columns:minmax(0,1fr)}@media(min-width:820px){.hero{grid-template-columns:1fr 1.05fr}.hero>div{position:sticky;top:90px}}
+.pass{background:var(--ink);color:#fff;border-radius:18px;padding:18px;margin-top:18px}
+.pass dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}.pass dt{color:#a9cbc8}.pass dd{margin:0;font-weight:500}
+.pass .price{border-top:1px dashed #5d8a8d;margin-top:12px;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline}
+.pass .price b{font:700 30px Alexandria,Tahoma}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:500;padding:0;margin-bottom:6px}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.chips label{position:relative;display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-height:52px;cursor:pointer;line-height:1.4}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chips label:has(input:checked){border-color:var(--teal);background:var(--tint);font-weight:700}
+.chips label:has(input:focus-visible){outline:3px solid #d98e04}
+form.box{display:grid;gap:14px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px}
+</style>
+<div class="hero">
+<div>
+<h1>ممرض يوصل لحد سرير أهلك في ميت غمر</h1>
+<p>حقن ومحاليل، غيار على الجروح والحروق والعمليات، ومتابعة كبار السن. بتعرف السعر قبل ما حد يتحرك.</p>
+<div class="row"><a class="btn" href="#book" id="goBook">احجز زيارة</a><a class="btn alt" href="tel:+201147597400"><svg class="i"><use href="#i-phone"/></svg><bdi dir="ltr">01147597400</bdi></a></div>
+<div class="pass" aria-live="polite"><h3>بطاقة زيارتك</h3><dl>
+<dt>الخدمة</dt><dd id="pSvc">لسه ما اخترتش</dd><dt>الميعاد</dt><dd id="pWhen">لسه</dd><dt>التمريض</dt><dd id="pSex">أي حد متاح</dd><dt>مبلغ التأكيد</dt><dd id="pDep">50 جنيه، بيتخصم من الزيارة</dd></dl>
+<div class="price"><span>الزيارة تبدأ من</span><span><b>150</b> جنيه</span></div></div>
+<p class="mute">المستلزمات والدوا بيتحسبوا لوحدهم.</p>
+</div>
+<form class="box" id="book" novalidate>
+<h2 style="margin:0">احجز زيارة</h2>
+<fieldset aria-describedby="eSvc"><legend>محتاج إيه؟</legend><div class="chips" id="chips"></div><p class="err" id="eSvc"></p></fieldset>
+<div class="two"><label>اليوم<input type="date" id="date"><p class="err"></p></label><label>الساعة<input type="time" id="time"><p class="err"></p></label></div>
+<label>مين يزورك؟<select id="sex"><option>أي حد متاح</option><option>ممرض</option><option>ممرضة</option></select></label>
+<label class="check"><input type="checkbox" id="urgent">زيارة عاجلة (السعر بيتأكد بالتليفون، ومن غير مبلغ تأكيد)</label>
+<label>اسم المريض<input id="name" autocomplete="name"><p class="err"></p></label>
+<div class="two"><label>السن<input id="age" inputmode="numeric"><p class="err"></p></label><label>الموبايل<input id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"><p class="err"></p></label></div>
+<label>العنوان في ميت غمر<input id="addr" placeholder="الشارع، علامة مميزة، الدور"><p class="err"></p></label>
+<label>تعليمات الدكتور أو حساسية من دوا (اختياري)<textarea id="notes"></textarea></label>
+<label class="check"><input type="checkbox" id="consent">موافق إن البيانات دي تستخدم في تنفيذ الزيارة.</label><p class="err" id="eCon"></p>
+<button class="btn" type="submit">سجّل الطلب</button>
+</form></div>
+<div id="done" class="box" hidden style="margin-top:20px;border-color:var(--teal)"></div>
+<h2>الزيارة بتمشي إزاي</h2>
+<ol class="box"><li>تسجل الطلب وتبعته واتساب.</li><li>مدير العمليات يكلمك ويأكد السعر والميعاد.</li><li>تدفع مبلغ التأكيد: InstaPay أو محفظة أو كاش حسب الاتفاق.</li><li>الممرض يوصل.</li></ol>
+<p class="box" style="border-color:var(--red);color:var(--red);font-weight:500">ألم في الصدر، ضيق نفس، نزيف شديد أو فقدان وعي: اتصل بالإسعاف 123 فوراً. ما تستناش زيارة.</p>
+<h2>أسئلة بتتسأل</h2>
+<style>details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:500}summary::after{content:"+";font-size:22px;color:var(--teal)}details[open] summary::after{content:"−"}</style>
+<details><summary>ينفع ألغي؟</summary><p>أيوه. قبل الميعاد بساعتين مبلغ التأكيد بيرجعلك كامل.</p></details>
+<details><summary>المواعيد إيه؟</summary><p>من 8 الصبح لـ12 بالليل. بعدها على حسب المتاح، كلمنا الأول.</p></details>
+<details><summary>أطلب ممرضة لوالدتي؟</summary><p>اختار "ممرضة" في الحجز، وهنأكدلك إنها متاحة في الميعاد.</p></details>
+<h2>كلّمنا</h2><div class="row"><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/201147597400"><svg class="i"><use href="#i-chat"/></svg>واتساب</a><a class="btn alt" href="tel:+201147597400"><svg class="i"><use href="#i-phone"/></svg>اتصال</a></div>
+<p class="mute">مدير العمليات: أحمد شعيب، <bdi dir="ltr">01147597400</bdi></p>
+</section>
+
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+const SHEET_URL=''; // رابط Apps Script بعد النشر
+const $=i=>document.getElementById(i),KEY='wanas-v1',TEAM=['ممرض 1','ممرض 2','ممرض 3','ممرضة 1'];
+const SV=[['drip','حقن ومحاليل وكانيولا'],['band','غيار جرح أو عملية'],['flame','غيار حروق بسيطة'],['elder','رعاية كبار السن'],['gauge','قياس ضغط وسكر'],['cross','خدمة تمريضية تانية']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3000)}
+$('chips').innerHTML=SV.map((s,i)=>`<label><input type="radio" name="svc" id="svc${i}" value="${s[1]}"><svg class="i" style="color:var(--teal)"><use href="#i-${s[0]}"/></svg>${s[1]}</label>`).join('');
+const d=new Date();$('date').min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const svc=()=>document.querySelector('[name=svc]:checked')?.value;
+function pass(){$('pSvc').textContent=svc()||'لسه ما اخترتش';$('pWhen').textContent=[$('date').value,$('time').value].filter(Boolean).join('، ')||'لسه';$('pSex').textContent=$('sex').value;$('pDep').textContent=$('urgent').checked?'من غير، زيارة عاجلة':'50 جنيه، بيتخصم من الزيارة'}
+$('book').addEventListener('input',pass);$('book').addEventListener('change',pass);
+function err(el,msg){const p=el.closest('label').querySelector('.err');p.textContent=msg;el.setAttribute('aria-invalid',!!msg);return msg?el:null}
+$('book').onsubmit=e=>{e.preventDefault();const bad=[];
+ $('eSvc').textContent=svc()?'':'اختار الخدمة.';if(!svc())bad.push($('svc0'));
+ const day=$('date').value,tm=$('time').value,ph=num($('phone').value),age=+num($('age').value);
+ bad.push(err($('date'),!day?'اختار اليوم.':day<$('date').min?'اليوم ده فات.':''));
+ bad.push(err($('time'),!tm?'اختار الساعة.':new Date(day+'T'+tm)<new Date()?'الميعاد ده فات.':(tm<'08:00'&&!$('urgent').checked)?'قبل 8 الصبح علّم "زيارة عاجلة".':''));
+ bad.push(err($('name'),$('name').value.trim().length<3?'اكتب الاسم (3 حروف على الأقل).':''));
+ bad.push(err($('age'),age>0&&age<=120?'':'اكتب سن صحيح.'));
+ bad.push(err($('phone'),/^01[0125]\d{8}$/.test(ph)?'':'الموبايل 11 رقم ويبدأ بـ010 أو 011 أو 012 أو 015.'));
+ bad.push(err($('addr'),$('addr').value.trim().length<5?'اكتب العنوان بالتفصيل.':''));
+ $('eCon').textContent=$('consent').checked?'':'لازم توافق علشان نسجل الطلب.';if(!$('consent').checked)bad.push($('consent'));
+ const first=bad.find(Boolean);if(first){first.focus();return}
+ const o={id:'W'+Date.now().toString(36).slice(-5).toUpperCase(),svc:svc(),day,tm,sex:$('sex').value,u:$('urgent').checked,name:$('name').value.trim(),age,ph,addr:$('addr').value.trim(),notes:$('notes').value.trim(),price:150,st:'جديد',nurse:''};
+ 
+ if(SHEET_URL)fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(o)}).catch(()=>{});
+ const msg=`السلام عليكم، طلب ${o.id}: ${o.svc}، يوم ${o.day} الساعة ${o.tm}${o.u?' (عاجل)':''}. محتاج تأكيد.`;
+ $('done').innerHTML=`<h3>اتسجل طلبك ${o.id}</h3><p>لسه ما وصلش لحد. ابعته واتساب علشان نأكده.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/201147597400?text=${encodeURIComponent(msg)}"><svg class="i"><use href="#i-chat"/></svg>ابعت الطلب واتساب</a>`;
+ $('done').hidden=false;e.target.reset();pass();$('done').scrollIntoView({block:'center'})};
+$('goBook').onclick=e=>{e.preventDefault();$('book').scrollIntoView();$('svc0').focus({preventScroll:true})};
+pass();
+</script>
+
+</body></html>
