@@ -1,151 +1,654 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ونس Care، تمريض منزلي</title>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#10333a;--teal:#0f6b66;--tint:#e3f0ee;--bg:#f4f7f7;--card:#fff;--line:#d3e0df;--mute:#4d6468;--amber:#8a4b08;--red:#a8251b}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'IBM Plex Sans Arabic',Tahoma,sans-serif}
-h1,h2,h3{font-family:Alexandria,'IBM Plex Sans Arabic',Tahoma,sans-serif;line-height:1.4;margin:0 0 10px;text-wrap:balance}
-h1{font-size:clamp(27px,6.5vw,44px)}h2{font-size:22px;margin-top:44px}h3{font-size:17px}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid #d98e04;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:380px){nav{width:100%}nav button{flex:1;min-width:0;justify-content:center;padding:4px}nav svg{display:none}.chips{grid-template-columns:1fr!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ونس Care — تمريض منزلي وتتبّع حي للممرض في ميت غمر</title>
+  <meta name="description" content="ونس Care للتمريض المنزلي في ميت غمر: اطلب ممرض أو ممرضة مرخصة وتابع مساره لحظة بلحظة من أمام المرور ومستشفى الكلى حتى شارع الجيش وبرج الأطباء. سعر واضح قبل التحرك.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c5d58'/%3E%3Cpath d='M16 25s-8-4.8-8-10.5a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8C24 20.2 16 25 16 25z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<style>
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.bar{max-width:1000px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{font:700 21px Alexandria,Tahoma;margin-inline-end:auto;display:flex;gap:8px;align-items:center}
-svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-nav{display:flex;gap:4px;background:var(--tint);border-radius:12px;padding:4px}
-nav button{border:0;background:none;border-radius:9px;padding:6px 12px;min-height:44px;cursor:pointer;display:flex;gap:6px;align-items:center}
-nav button[aria-pressed=true]{background:var(--teal);color:#fff;font-weight:700}
-main{max-width:1000px;margin:auto;padding:20px 16px 90px}
-.demo{background:#fdf1d8;color:#5b3d05;margin:0;padding:6px 16px;text-align:center;font-size:14px}
-.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:12px;border:1.5px solid var(--teal);background:var(--teal);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
-.btn.alt{background:var(--card);color:var(--teal)}
-.btn.warn{border-color:var(--red);background:var(--card);color:var(--red)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
-textarea{min-height:80px}
-label{display:block;font-weight:500;font-size:15px}
-.err{color:var(--red);font-size:14px;margin:2px 0 0;min-height:0}
-[aria-invalid=true]{border-color:var(--red)}
-.mute{color:var(--mute)}
-#toast{position:fixed;bottom:16px;inset-inline:16px;max-width:420px;margin:auto;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;text-align:center;z-index:9}
-</style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 12h3l1.5-2.5 2 5L15 12h2"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M6 10v10h12V10"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6M9 10h6M9 14h6"/></symbol>
-<symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M12 11v6M9 14h6"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2z"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></symbol>
-<symbol id="i-drip" viewBox="0 0 24 24"><path d="M8 3h8v9a4 4 0 0 1-8 0zM8 8h8M12 16v5"/></symbol>
-<symbol id="i-band" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-40 12 12)"/><path d="M11 11h.1M13 13h.1"/></symbol>
-<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 3 1-2 2-4 1-8z"/></symbol>
-<symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
-<symbol id="i-elder" viewBox="0 0 24 24"><circle cx="11" cy="5" r="2"/><path d="M10 8l-2 6 4 2 1 5M8 14l-2 7M12 11l5 2M17 13v8"/></symbol>
-<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-5M3 21h18"/></symbol>
-</svg>
-<header><div class="bar">
-<span class="brand"><svg class="i" style="color:var(--teal)"><use href="#i-heart"/></svg>ونس Care</span>
-</div></header>
-<main>
-<section id="family">
-<style>
-.hero{display:grid;gap:24px;align-items:start;grid-template-columns:minmax(0,1fr)}@media(min-width:820px){.hero{grid-template-columns:1fr 1.05fr}.hero>div{position:sticky;top:90px}}
-.pass{background:var(--ink);color:#fff;border-radius:18px;padding:18px;margin-top:18px}
-.pass dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}.pass dt{color:#a9cbc8}.pass dd{margin:0;font-weight:500}
-.pass .price{border-top:1px dashed #5d8a8d;margin-top:12px;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline}
-.pass .price b{font:700 30px Alexandria,Tahoma}
-fieldset{border:0;margin:0;padding:0}legend{font-weight:500;padding:0;margin-bottom:6px}
-.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.chips label{position:relative;display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-height:52px;cursor:pointer;line-height:1.4}
-.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.chips label:has(input:checked){border-color:var(--teal);background:var(--tint);font-weight:700}
-.chips label:has(input:focus-visible){outline:3px solid #d98e04}
-form.box{display:grid;gap:14px}
-.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px}
-</style>
-<div class="hero">
-<div>
-<h1>ممرض يوصل لحد سرير أهلك في ميت غمر</h1>
-<p>حقن ومحاليل، غيار على الجروح والحروق والعمليات، ومتابعة كبار السن. بتعرف السعر قبل ما حد يتحرك.</p>
-<div class="row"><a class="btn" href="#book" id="goBook">احجز زيارة</a><a class="btn alt" href="tel:+201147597400"><svg class="i"><use href="#i-phone"/></svg><bdi dir="ltr">01147597400</bdi></a></div>
-<div class="pass" aria-live="polite"><h3>بطاقة زيارتك</h3><dl>
-<dt>الخدمة</dt><dd id="pSvc">لسه ما اخترتش</dd><dt>الميعاد</dt><dd id="pWhen">لسه</dd><dt>التمريض</dt><dd id="pSex">أي حد متاح</dd><dt>مبلغ التأكيد</dt><dd id="pDep">50 جنيه، بيتخصم من الزيارة</dd></dl>
-<div class="price"><span>الزيارة تبدأ من</span><span><b>150</b> جنيه</span></div></div>
-<p class="mute">المستلزمات والدوا بيتحسبوا لوحدهم.</p>
-</div>
-<form class="box" id="book" novalidate>
-<h2 style="margin:0">احجز زيارة</h2>
-<fieldset aria-describedby="eSvc"><legend>محتاج إيه؟</legend><div class="chips" id="chips"></div><p class="err" id="eSvc"></p></fieldset>
-<div class="two"><label>اليوم<input type="date" id="date"><p class="err"></p></label><label>الساعة<input type="time" id="time"><p class="err"></p></label></div>
-<label>مين يزورك؟<select id="sex"><option>أي حد متاح</option><option>ممرض</option><option>ممرضة</option></select></label>
-<label class="check"><input type="checkbox" id="urgent">زيارة عاجلة (السعر بيتأكد بالتليفون، ومن غير مبلغ تأكيد)</label>
-<label>اسم المريض<input id="name" autocomplete="name"><p class="err"></p></label>
-<div class="two"><label>السن<input id="age" inputmode="numeric"><p class="err"></p></label><label>الموبايل<input id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"><p class="err"></p></label></div>
-<label>العنوان في ميت غمر<input id="addr" placeholder="الشارع، علامة مميزة، الدور"><p class="err"></p></label>
-<label>تعليمات الدكتور أو حساسية من دوا (اختياري)<textarea id="notes"></textarea></label>
-<label class="check"><input type="checkbox" id="consent">موافق إن البيانات دي تستخدم في تنفيذ الزيارة.</label><p class="err" id="eCon"></p>
-<button class="btn" type="submit">سجّل الطلب</button>
-</form></div>
-<div id="done" class="box" hidden style="margin-top:20px;border-color:var(--teal)"></div>
-<h2>الزيارة بتمشي إزاي</h2>
-<ol class="box"><li>تسجل الطلب وتبعته واتساب.</li><li>مدير العمليات يكلمك ويأكد السعر والميعاد.</li><li>تدفع مبلغ التأكيد: InstaPay أو محفظة أو كاش حسب الاتفاق.</li><li>الممرض يوصل.</li></ol>
-<p class="box" style="border-color:var(--red);color:var(--red);font-weight:500">ألم في الصدر، ضيق نفس، نزيف شديد أو فقدان وعي: اتصل بالإسعاف 123 فوراً. ما تستناش زيارة.</p>
-<h2>أسئلة بتتسأل</h2>
-<style>details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:500}summary::after{content:"+";font-size:22px;color:var(--teal)}details[open] summary::after{content:"−"}</style>
-<details><summary>ينفع ألغي؟</summary><p>أيوه. قبل الميعاد بساعتين مبلغ التأكيد بيرجعلك كامل.</p></details>
-<details><summary>المواعيد إيه؟</summary><p>من 8 الصبح لـ12 بالليل. بعدها على حسب المتاح، كلمنا الأول.</p></details>
-<details><summary>أطلب ممرضة لوالدتي؟</summary><p>اختار "ممرضة" في الحجز، وهنأكدلك إنها متاحة في الميعاد.</p></details>
-<h2>كلّمنا</h2><div class="row"><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/201147597400"><svg class="i"><use href="#i-chat"/></svg>واتساب</a><a class="btn alt" href="tel:+201147597400"><svg class="i"><use href="#i-phone"/></svg>اتصال</a></div>
-<p class="mute">مدير العمليات: أحمد شعيب، <bdi dir="ltr">01147597400</bdi></p>
-</section>
 
-</main>
-<div id="toast" role="status" hidden></div>
-<script>
-const SHEET_URL='https://script.google.com/macros/s/AKfycbxYIh731rMQCUZdcL_tJFQBL1I_-98QsvAKbxaWq4zCv0qA85kfccWHrvU-YTB0WqamZQ/exec';
-const $=i=>document.getElementById(i),KEY='wanas-v1',TEAM=['ممرض 1','ممرض 2','ممرض 3','ممرضة 1'];
-const SV=[['drip','حقن ومحاليل وكانيولا'],['band','غيار جرح أو عملية'],['flame','غيار حروق بسيطة'],['elder','رعاية كبار السن'],['gauge','قياس ضغط وسكر'],['cross','خدمة تمريضية تانية']];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const num=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3000)}
-$('chips').innerHTML=SV.map((s,i)=>`<label><input type="radio" name="svc" id="svc${i}" value="${s[1]}"><svg class="i" style="color:var(--teal)"><use href="#i-${s[0]}"/></svg>${s[1]}</label>`).join('');
-const d=new Date();$('date').min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const svc=()=>document.querySelector('[name=svc]:checked')?.value;
-function pass(){$('pSvc').textContent=svc()||'لسه ما اخترتش';$('pWhen').textContent=[$('date').value,$('time').value].filter(Boolean).join('، ')||'لسه';$('pSex').textContent=$('sex').value;$('pDep').textContent=$('urgent').checked?'من غير، زيارة عاجلة':'50 جنيه، بيتخصم من الزيارة'}
-$('book').addEventListener('input',pass);$('book').addEventListener('change',pass);
-function err(el,msg){const p=el.closest('label').querySelector('.err');p.textContent=msg;el.setAttribute('aria-invalid',!!msg);return msg?el:null}
-$('book').onsubmit=e=>{e.preventDefault();const bad=[];
- $('eSvc').textContent=svc()?'':'اختار الخدمة.';if(!svc())bad.push($('svc0'));
- const day=$('date').value,tm=$('time').value,ph=num($('phone').value),age=+num($('age').value);
- bad.push(err($('date'),!day?'اختار اليوم.':day<$('date').min?'اليوم ده فات.':''));
- bad.push(err($('time'),!tm?'اختار الساعة.':new Date(day+'T'+tm)<new Date()?'الميعاد ده فات.':(tm<'08:00'&&!$('urgent').checked)?'قبل 8 الصبح علّم "زيارة عاجلة".':''));
- bad.push(err($('name'),$('name').value.trim().length<3?'اكتب الاسم (3 حروف على الأقل).':''));
- bad.push(err($('age'),age>0&&age<=120?'':'اكتب سن صحيح.'));
- bad.push(err($('phone'),/^01[0125]\d{8}$/.test(ph)?'':'الموبايل 11 رقم ويبدأ بـ010 أو 011 أو 012 أو 015.'));
- bad.push(err($('addr'),$('addr').value.trim().length<5?'اكتب العنوان بالتفصيل.':''));
- $('eCon').textContent=$('consent').checked?'':'لازم توافق علشان نسجل الطلب.';if(!$('consent').checked)bad.push($('consent'));
- const first=bad.find(Boolean);if(first){first.focus();return}
- const o={id:'W'+Date.now().toString(36).slice(-5).toUpperCase(),svc:svc(),day,tm,sex:$('sex').value,u:$('urgent').checked,name:$('name').value.trim(),age,ph,addr:$('addr').value.trim(),notes:$('notes').value.trim(),price:150,st:'جديد',nurse:''};
- 
- if(SHEET_URL)fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(o)}).catch(()=>{});
- const msg=`السلام عليكم، طلب ${o.id}: ${o.svc}، يوم ${o.day} الساعة ${o.tm}${o.u?' (عاجل)':''}. محتاج تأكيد.`;
- $('done').innerHTML=`<h3>اتسجل طلبك ${o.id}</h3><p>لسه ما وصلش لحد. ابعته واتساب علشان نأكده.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/201147597400?text=${encodeURIComponent(msg)}"><svg class="i"><use href="#i-chat"/></svg>ابعت الطلب واتساب</a>`;
- $('done').hidden=false;e.target.reset();pass();$('done').scrollIntoView({block:'center'})};
-$('goBook').onclick=e=>{e.preventDefault();$('book').scrollIntoView();$('svc0').focus({preventScroll:true})};
-pass();
-</script>
+  <!-- Shared SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 12h3l1.5-2.5 2 5L15 12h2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-drip" viewBox="0 0 24 24"><path d="M8 3h8v9a4 4 0 0 1-8 0zM8 8h8M12 16v5"/></symbol>
+    <symbol id="i-band" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-40 12 12)"/><path d="M11 11h.1M13 13h.1"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 3 1-2 2-4 1-8z"/></symbol>
+    <symbol id="i-elder" viewBox="0 0 24 24"><circle cx="11" cy="5" r="2"/><path d="M10 8l-2 6 4 2 1 5M8 14l-2 7M12 11l5 2M17 13v8"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-5M3 21h18"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6M9 10h6M9 14h6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
 
-</body></html>
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><svg class="i"><use href="#i-heart"/></svg></span>
+        <span>ونس Care<span class="brand-sub">تمريض منزلي — ميت غمر</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="#tracker">التتبّع الحي</a>
+        <a href="#story">قصتنا</a>
+        <a href="#services">الخدمات</a>
+        <a href="#reviews">تقييمات الأهل</a>
+        <a href="#book">احجز زيارة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn ghost sm" type="button" id="openOpsBtn" title="لوحة متابعة الطلبات">
+          <svg class="i"><use href="#i-list"/></svg>
+          <span>لوحة العمليات</span>
+        </button>
+        <a class="btn sm" href="tel:+201147597400" id="headerCallBtn">
+          <svg class="i"><use href="#i-phone"/></svg>
+          <bdi dir="ltr">01147597400</bdi>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Cinematic Editorial Hero -->
+    <section class="hero-section">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-eyebrow">خدمة تمريض منزلي مرخّصة في ميت غمر</span>
+          <h1>رعاية تمريضية تطمّن قلبك.. وتوصلك لحد باب البيت</h1>
+          <p class="hero-lead">
+            بمجرد ما تطلب بالتليفون، بتشوف الممرض وهو بيتحرك على الخريطة ناحيتك خطوة بخطوة:
+            من أمام <strong>المرور ومستشفى الكلى بشارع الحرية</strong> لحد ما يوصلك في <strong>شارع الجيش وبرج الأطباء</strong>.
+            سعر واضح قبل التحرك، وتعقيم كامل، واحترام لخصوصية أهلك.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn gold" type="button" id="simulateCallBtn">
+              <svg class="i"><use href="#i-phone"/></svg>
+              <span>اطلب تليفون وشوف الممرض بيتحرك</span>
+            </button>
+            <a class="btn alt" href="#book" id="goBookHero">احجز زيارة مجدولة</a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <strong id="heroAvgRating">4.9 / 5</strong>
+              <span>متوسط تقييم الأسر</span>
+            </div>
+            <div class="trust-item">
+              <strong>7 دقائق</strong>
+              <span>متوسط الوصول في وسط ميت غمر</span>
+            </div>
+            <div class="trust-item">
+              <strong>150 ج</strong>
+              <span>تبدأ الزيارة بسعر معلن</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-photo-frame">
+            <img src="assets/images/hero-nurse-care.jpg" alt="ممرض من ونس Care يقيس ضغط الدم لوالد مصري مبتسم داخل منزله في ميت غمر" width="1280" height="720">
+          </div>
+          <div class="hero-live-strip" id="heroLiveStrip">
+            <img src="assets/images/nurse-portrait.jpg" alt="صورة الممرض محمود عبد الرحمن" width="96" height="96">
+            <div class="hero-live-meta">
+              <strong id="heroStripTitle">م. محمود عبد الرحمن — جاهز للتحرك</strong>
+              <span id="heroStripSub">أمام المرور ومستشفى الكلى • متجه إلى برج الأطباء بشارع الجيش</span>
+            </div>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Mit Ghamr Nurse Tracker -->
+    <section class="section" id="tracker">
+      <div class="wrap">
+        <div class="tracker-shell" id="trackerShell">
+          <div class="tracker-top">
+            <div>
+              <h2>تتبّع الممرض لحظة بلحظة في ميت غمر</h2>
+              <p>مسار حي تجريبي: من <strong>المرور ومستشفى الكلى (شارع الحرية)</strong> ← إلى <strong>برج الأطباء (شارع الجيش)</strong></p>
+            </div>
+            <div class="tracker-controls">
+              <button class="ctrl-btn primary" type="button" id="trackStartBtn">
+                <svg class="i"><use href="#i-play"/></svg>
+                <span>ابدأ الرحلة</span>
+              </button>
+              <button class="ctrl-btn" type="button" id="trackPauseBtn">
+                <svg class="i"><use href="#i-pause"/></svg>
+                <span>إيقاف مؤقت</span>
+              </button>
+              <button class="ctrl-btn" type="button" id="trackReplayBtn" aria-label="إعادة التشغيل">
+                <svg class="i"><use href="#i-replay"/></svg>
+                <span>إعادة</span>
+              </button>
+              <div class="speed-group" role="group" aria-label="سرعة المحاكاة">
+                <button class="speed-btn" type="button" data-speed="1" aria-pressed="true">1x</button>
+                <button class="speed-btn" type="button" data-speed="2" aria-pressed="false">2x</button>
+                <button class="speed-btn" type="button" data-speed="3" aria-pressed="false">3x</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tracker-grid">
+            <!-- Architectural Illustrated SVG Map of Mit Ghamr -->
+            <div class="map-frame">
+              <svg id="mitGhamrMap" viewBox="0 0 880 460" role="img" aria-label="خريطة تفاعلية لمدينة ميت غمر توضح تحرك الممرض من المرور ومستشفى الكلى في شارع الحرية حتى برج الأطباء في شارع الجيش">
+                <defs>
+                  <linearGradient id="nileGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#9ad0d6"/>
+                    <stop offset="100%" stop-color="#76b7c2"/>
+                  </linearGradient>
+                  <filter id="pinShadow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#073d3a" flood-opacity="0.32"/>
+                  </filter>
+                </defs>
+
+                <!-- City land base -->
+                <rect width="880" height="460" fill="#eef3ee"/>
+
+                <!-- Nile River (Damietta Branch on Mit Ghamr edge) -->
+                <path d="M 0,0 L 95,0 C 115,120 55,220 90,340 C 105,395 85,435 72,460 L 0,460 Z" fill="url(#nileGrad)"/>
+                <path class="nile-flow" d="M 48,10 C 66,120 20,230 50,350 C 60,395 45,430 38,460" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
+                <text x="42" y="235" fill="#1b5963" font-size="13" font-weight="700" font-family="Alexandria, sans-serif" transform="rotate(-90 42 235)" text-anchor="middle">فرع دمياط — نيل ميت غمر</text>
+
+                <!-- Soft urban city blocks -->
+                <g fill="#e2eae2" stroke="#d5dfd6" stroke-width="1">
+                  <rect x="135" y="40" width="130" height="72" rx="10"/>
+                  <rect x="295" y="34" width="150" height="78" rx="10"/>
+                  <rect x="480" y="30" width="155" height="68" rx="10"/>
+                  <rect x="665" y="28" width="175" height="82" rx="10"/>
+                  <rect x="125" y="140" width="115" height="90" rx="10"/>
+                  <rect x="275" y="145" width="140" height="82" rx="10"/>
+                  <rect x="455" y="130" width="120" height="85" rx="10"/>
+                  <rect x="620" y="195" width="190" height="90" rx="10"/>
+                  <rect x="180" y="265" width="110" height="70" rx="10"/>
+                  <rect x="330" y="315" width="160" height="95" rx="10"/>
+                  <rect x="525" y="310" width="165" height="105" rx="10"/>
+                  <rect x="720" y="310" width="130" height="110" rx="10"/>
+                </g>
+
+                <!-- Parks / green spots -->
+                <circle cx="465" cy="245" r="24" fill="#cce3d0"/>
+                <rect x="128" y="380" width="110" height="52" rx="16" fill="#d2e6d5"/>
+
+                <!-- Secondary Mit Ghamr roads -->
+                <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round">
+                  <path d="M 105,125 L 860,125"/>
+                  <path d="M 110,255 L 855,255"/>
+                  <path d="M 270,25 L 270,440"/>
+                  <path d="M 465,25 L 465,440"/>
+                  <path d="M 650,25 L 650,440"/>
+                  <path d="M 105,365 L 860,365"/>
+                </g>
+
+                <!-- Street labels -->
+                <g fill="#5b7375" font-size="11.5" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">
+                  <text x="355" y="330">شارع الحرية</text>
+                  <text x="370" y="242">ميدان المحطة / أحمد عرابي</text>
+                  <text x="585" y="246">تقاطع 26 يوليو</text>
+                  <text x="740" y="102" font-weight="700" fill="#0c5d58">شارع الجيش</text>
+                  <text x="155" y="405" fill="#466b52">منطقة دقادوس</text>
+                  <text x="735" y="385">شارع بورسعيد</text>
+                </g>
+
+                <!-- Route track background -->
+                <path id="routeBase" d="M 155,360 C 215,342 255,326 295,310 C 365,282 415,264 465,245 C 525,222 570,210 620,195 C 675,178 708,155 745,130"
+                      fill="none" stroke="#9eb8b4" stroke-width="9" stroke-linecap="round" stroke-dasharray="6 10"/>
+
+                <!-- Live drawn active route path -->
+                <path id="routeActive" d="M 155,360 C 215,342 255,326 295,310 C 365,282 415,264 465,245 C 525,222 570,210 620,195 C 675,178 708,155 745,130"
+                      fill="none" stroke="#0c5d58" stroke-width="8" stroke-linecap="round"/>
+
+                <!-- Origin Marker: المرور ومستشفى الكلى -->
+                <g transform="translate(155,360)">
+                  <circle r="16" fill="#0c5d58" opacity="0.2"/>
+                  <circle r="9" fill="#0c5d58" stroke="#fff" stroke-width="3"/>
+                  <rect x="-18" y="-44" width="150" height="28" rx="9" fill="#102a2e"/>
+                  <text x="57" y="-26" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif">المرور ومستشفى الكلى</text>
+                </g>
+
+                <!-- Midpoint labels -->
+                <g transform="translate(465,245)">
+                  <circle r="6" fill="#fff" stroke="#0c5d58" stroke-width="2.5"/>
+                </g>
+                <g transform="translate(620,195)">
+                  <circle r="6" fill="#fff" stroke="#0c5d58" stroke-width="2.5"/>
+                </g>
+
+                <!-- Destination Marker: برج الأطباء بشارع الجيش -->
+                <g transform="translate(745,130)">
+                  <circle class="dest-ring" r="18" fill="none" stroke="#c88616" stroke-width="3"/>
+                  <circle r="11" fill="#c88616" stroke="#fff" stroke-width="3"/>
+                  <rect x="-92" y="-48" width="166" height="30" rx="9" fill="#c88616"/>
+                  <text x="-9" y="-28" fill="#fff" font-size="12" font-weight="700" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif">برج الأطباء — شارع الجيش</text>
+                </g>
+
+                <!-- Moving Nurse Beacon -->
+                <g id="nurseMarker" transform="translate(155,360)" filter="url(#pinShadow)">
+                  <circle r="22" fill="#14857e" opacity="0.25"/>
+                  <circle r="15" fill="#073d3a" stroke="#fff" stroke-width="3.5"/>
+                  <!-- Medical cross inside pin -->
+                  <path d="M -5,0 L 5,0 M 0,-5 L 0,5" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </svg>
+
+              <div class="map-legend">
+                <span><i class="legend-dot" style="background:#0c5d58"></i>نقطة الانطلاق</span>
+                <span><i class="legend-dot" style="background:#073d3a"></i>موقع الممرض</span>
+                <span><i class="legend-dot" style="background:#c88616"></i>مكانك (برج الأطباء)</span>
+              </div>
+            </div>
+
+            <!-- Live Telemetry Panel -->
+            <aside class="telemetry-panel" aria-live="polite">
+              <div class="nurse-dispatch-card">
+                <img id="trackerNurseImg" src="assets/images/nurse-portrait.jpg" alt="الممرض المتجه إليك">
+                <div>
+                  <strong id="trackerNurseName">م. محمود عبد الرحمن</strong>
+                  <span id="trackerNurseRole">ممرض مسجل • ترخيص #EG-4821</span>
+                  <span style="color:#f6c453;font-weight:700">★ 4.9 (318 زيارة ناجحة)</span>
+                </div>
+              </div>
+
+              <div class="telemetry-kpis">
+                <div class="kpi-tile">
+                  <b id="kpiEta">7 د</b>
+                  <span>الوقت المتبقي</span>
+                </div>
+                <div class="kpi-tile">
+                  <b id="kpiDist">2.4 كم</b>
+                  <span>المسافة</span>
+                </div>
+                <div class="kpi-tile">
+                  <b id="kpiPct">0%</b>
+                  <span>من الرحلة</span>
+                </div>
+              </div>
+
+              <div class="status-banner" id="trackerStatusText">
+                تم استلام طلبك. اضغط «ابدأ الرحلة» لمشاهدة الممرض وهو يتحرك من أمام المرور ومستشفى الكلى.
+              </div>
+
+              <div class="dispatch-feed" id="dispatchFeed" aria-label="سجل تحركات الممرض"></div>
+
+              <a class="ctrl-btn" href="tel:+201147597400" style="justify-content:center;text-decoration:none">
+                <svg class="i"><use href="#i-phone"/></svg>
+                <span>اتصل بالممرض / العمليات: <bdi dir="ltr">01147597400</bdi></span>
+              </a>
+            </aside>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <div class="checkpoint-bar" id="checkpointBar" aria-label="محطات الطريق في ميت غمر"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section class="section warm" id="story">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-kicker">قصتنا في ميت غمر</span>
+          <h2>مش مجرد حقنة أو غيار.. دي طمأنينة ليك ولأهلك</h2>
+          <p>بدأنا ونس Care لما لاحظنا إن أكتر لحظة بتتعب الأسرة هي لما والدك أو والدتك يحتاجوا رعاية بسيطة في البيت ومش عارفين مين الممرض اللي هيوصل، إمتى هيوصل، أو التكلفة كام.</p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card reveal">
+            <span class="story-num">01 — الاتصال</span>
+            <h3>تليفون واحد أو حجز في دقيقة</h3>
+            <p>من غير تعقيد أو انتظار في عيادات. بتختار الخدمة أو تكلمنا على طول، ومدير العمليات أحمد شعيب يأكدلك الميعاد والسعر فوراً.</p>
+          </article>
+          <article class="story-card reveal">
+            <span class="story-num">02 — التتبع الحي</span>
+            <h3>عارف الممرض فين بالظبط</h3>
+            <p>أقرب ممرض مرخص في ميت غمر بيتحركلك، وبتتابع مكانه قدامك من شارع الحرية أو دقادوس لحد ما يوصلك في شارع الجيش وبرج الأطباء.</p>
+          </article>
+          <article class="story-card reveal">
+            <span class="story-num">03 — الزيارة الآمنة</span>
+            <h3>تعقيم كامل وهدوء في بيتك</h3>
+            <p>أدوات معقمة تُفتح قدامك، ممرض أو ممرضة حسب اختيارك، وشرح مبسط لكل خطوة وإشارة طبية مهمة تهم الأسرة.</p>
+          </article>
+          <article class="story-card reveal">
+            <span class="story-num">04 — التقييم والمتابعة</span>
+            <h3>رأيك بيحمي جودة الخدمة</h3>
+            <p>بعد كل زيارة تقدر تقيّم الالتزام بالميعاد والتعقيم والتعامل الإنساني بنص نجمة، والتقييم بيظهر للأسر التانية بشفافية كاملة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Services Showcase -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-kicker">خدماتنا المنزلية</span>
+          <h2>رعاية متكاملة بيد تمريض مرخّص ومُدرّب</h2>
+          <p>اختر الخدمة المناسبة وهتتعبّى تلقائياً في بطاقة حجز زيارتك. المستلزمات والأدوية تُحسب منفصلة بكل شفافية.</p>
+        </div>
+
+        <div class="services-layout">
+          <article class="service-feature reveal">
+            <img src="assets/images/iv-drip-care.jpg" alt="ممرض يجهز محلول وريدي منزلي بهدوء بجوار سرير المريض">
+            <div class="service-feature-body">
+              <h3>حقن ومحاليل وكانيولا</h3>
+              <p>تركيب كانيولا دقيقة بدون ألم، تعليق محاليل طبية، وحقن عضل ووريد مع متابعة العلامات الحيوية أثناء الجلسة.</p>
+              <div class="service-footer">
+                <span class="service-price">تبدأ من 150 ج</span>
+                <button class="btn alt sm pick-svc" type="button" data-service="حقن ومحاليل وكانيولا">احجز الخدمة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-feature reveal">
+            <img src="assets/images/nurse-wound-care.jpg" alt="ممرضة محجبة تحضر صينية غيار جروح معقمة داخل منزل">
+            <div class="service-feature-body">
+              <h3>غيار جروح وعمليات وحروق بسيطة</h3>
+              <p>غيار معقم على جروح ما بعد العمليات، قرح الفراش، والقدم السكري، مع توثيق تحسّن الجرح وإرسال تقرير مبسط للأسرة.</p>
+              <div class="service-footer">
+                <span class="service-price">تبدأ من 150 ج</span>
+                <button class="btn alt sm pick-svc" type="button" data-service="غيار جرح أو عملية">احجز الخدمة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-feature reveal">
+            <img src="assets/images/elderly-companion.jpg" alt="ممرضة تساعد جدة مبتسمة على المشي داخل غرفة معيشة مشمسة">
+            <div class="service-feature-body">
+              <h3>رعاية كبار السن وقياس الضغط والسكر</h3>
+              <p>زيارات متابعة يومية أو أسبوعية، قياس ضغط وسكر وأكسجين، تنظيم مواعيد الدواء، ومرافقة إنسانية تحفظ راحة وكرامة أهلك.</p>
+              <div class="service-footer">
+                <span class="service-price">تبدأ من 150 ج</span>
+                <button class="btn alt sm pick-svc" type="button" data-service="رعاية كبار السن">احجز الخدمة</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form + Sticky Visit Pass -->
+    <section class="section surface" id="book-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-kicker">الحجز الذكي</span>
+          <h2>احجز زيارتك في أقل من دقيقة</h2>
+          <p>طلبك بيتسجل فوراً في قاعدة بيانات ونس Care + شيت المتابعة، وبتاخد كود تتبّع ورابط واتساب للتأكيد المباشر.</p>
+        </div>
+
+        <div class="booking-grid">
+          <div class="pass-column">
+            <div class="pass-card" aria-live="polite">
+              <h3>بطاقة زيارتك</h3>
+              <dl>
+                <dt>الخدمة</dt><dd id="pSvc">لسه ما اخترتش</dd>
+                <dt>الميعاد</dt><dd id="pWhen">لسه</dd>
+                <dt>التمريض</dt><dd id="pSex">أي حد متاح</dd>
+                <dt>مبلغ التأكيد</dt><dd id="pDep">50 جنيه، بيتخصم من الزيارة</dd>
+                <dt>المدينة</dt><dd>ميت غمر — الدقهلية</dd>
+              </dl>
+              <div class="pass-total">
+                <span>الزيارة تبدأ من</span>
+                <span><b>150</b> جنيه</span>
+              </div>
+              <p style="margin:12px 0 0;font-size:13px;color:#b7d3d0">المستلزمات والدوا بيتحسبوا لوحدهم. الإلغاء قبل الميعاد بساعتين يرجّع مبلغ التأكيد كامل.</p>
+            </div>
+          </div>
+
+          <div>
+            <form class="book-form" id="book" novalidate>
+              <fieldset aria-describedby="eSvc">
+                <legend>محتاج إيه؟</legend>
+                <div class="chips" id="chips"></div>
+                <p class="err" id="eSvc"></p>
+              </fieldset>
+
+              <div class="two-col">
+                <label class="field">اليوم<input type="date" id="date"><p class="err"></p></label>
+                <label class="field">الساعة<input type="time" id="time"><p class="err"></p></label>
+              </div>
+
+              <label class="field">مين يزورك؟
+                <select id="sex">
+                  <option>أي حد متاح</option>
+                  <option>ممرض</option>
+                  <option>ممرضة</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input type="checkbox" id="urgent">
+                <span>زيارة عاجلة (السعر بيتأكد بالتليفون، ومن غير مبلغ تأكيد)</span>
+              </label>
+
+              <label class="field">اسم المريض<input id="name" autocomplete="name" placeholder="مثال: الحاج عبد الله السعيد"><p class="err"></p></label>
+
+              <div class="two-col">
+                <label class="field">السن<input id="age" inputmode="numeric" placeholder="65"><p class="err"></p></label>
+                <label class="field">الموبايل<input id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"><p class="err"></p></label>
+              </div>
+
+              <label class="field">العنوان في ميت غمر<input id="addr" placeholder="مثال: شارع الجيش، برج الأطباء، الدور الرابع"><p class="err"></p></label>
+              <label class="field">تعليمات الدكتور أو حساسية من دوا (اختياري)<textarea id="notes" placeholder="اكتب أي ملاحظات مهمة تساعد الممرض قبل ما يتحرك"></textarea></label>
+
+              <label class="check-row">
+                <input type="checkbox" id="consent">
+                <span>موافق إن البيانات دي تستخدم في تنفيذ وتنسيق الزيارة فقط.</span>
+              </label>
+              <p class="err" id="eCon" style="margin-top:-10px"></p>
+
+              <button class="btn" type="submit" id="submitOrderBtn">
+                <svg class="i"><use href="#i-shield"/></svg>
+                <span>سجّل الطلب وأظهر كود التتبع</span>
+              </button>
+            </form>
+
+            <div id="done" class="booking-done" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient & Family Ratings Model -->
+    <section class="section warm" id="reviews">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-kicker">نموذج تقييمات المرضى وذويهم</span>
+          <h2>كلام الأهل في ميت غمر بعد كل زيارة</h2>
+          <p>شفافية كاملة: كل تقييم يوضح علاقة المُقيّم بالمريض، المنطقة، نوع الخدمة، والالتزام بالميعاد والتعقيم. جرّب بنفسك إضافة تقييم جديد وشوف المتوسط بيتحدث فوراً.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <div>
+            <div class="rating-summary-card reveal">
+              <div class="big-score">
+                <b id="avgScoreNum">4.9</b>
+                <div>
+                  <meter id="avgStarMeter" class="rating" min="0" max="5" value="4.9" aria-valuetext="4.9 من 5 نجوم">4.9 من 5</meter>
+                  <div style="font-size:13.5px;color:var(--mute);margin-top:4px" id="avgCountLabel">من واقع 4 تقييمات موثقة</div>
+                </div>
+              </div>
+
+              <div class="rating-bars" id="ratingBars"></div>
+
+              <div class="sub-metrics">
+                <div><b id="subPunctuality">4.9</b><span>الالتزام بالميعاد</span></div>
+                <div><b id="subHygiene">5.0</b><span>النظافة والتعقيم</span></div>
+                <div><b id="subCare">4.9</b><span>التعامل الإنساني</span></div>
+              </div>
+            </div>
+
+            <!-- Interactive Patient/Family Review Submission Form -->
+            <form class="review-form-box reveal" id="reviewForm" novalidate>
+              <h3 style="margin:0">أضف تقييمك للزيارة</h3>
+
+              <div>
+                <label for="revRatingInput" style="display:block;font-weight:700;font-size:14.5px;margin-bottom:6px">تقييمك العام (يدعم نصف نجمة)</label>
+                <div class="rating-input-wrap">
+                  <input type="range" id="revRatingInput" class="rating" min="0" max="5" step="0.5" value="5" aria-valuetext="5 من 5 نجوم">
+                  <output id="revRatingOutput" class="rating-output" for="revRatingInput" aria-hidden="true">5.0 / 5</output>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <label class="field">اسمك<input id="revName" placeholder="مثال: م. سارة علي"></label>
+                <label class="field">صلتك بالمريض
+                  <select id="revRelation">
+                    <option>ابنة المريض</option>
+                    <option>ابن المريض</option>
+                    <option>زوج / زوجة المريض</option>
+                    <option>المريض نفسه</option>
+                    <option>أحد أفراد الأسرة</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="two-col">
+                <label class="field">المنطقة في ميت غمر<input id="revArea" placeholder="مثال: شارع الجيش — برج الأطباء"></label>
+                <label class="field">الخدمة
+                  <select id="revService">
+                    <option>حقن ومحاليل وكانيولا</option>
+                    <option>غيار جرح أو عملية</option>
+                    <option>غيار حروق بسيطة</option>
+                    <option>رعاية كبار السن</option>
+                    <option>قياس ضغط وسكر</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="two-col">
+                <label class="field">الالتزام بالميعاد
+                  <select id="revPunctuality">
+                    <option value="5">ممتاز (5/5)</option>
+                    <option value="4">جيد جداً (4/5)</option>
+                    <option value="3">متوسط (3/5)</option>
+                  </select>
+                </label>
+                <label class="field">النظافة والتعقيم
+                  <select id="revHygiene">
+                    <option value="5">ممتاز (5/5)</option>
+                    <option value="4">جيد جداً (4/5)</option>
+                    <option value="3">متوسط (3/5)</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">اكتب تجربتك بكل صراحة<textarea id="revComment" placeholder="الممرض وصل في معاده؟ إيه أكتر حاجة طمّنتكم؟"></textarea></label>
+              <p class="err" id="revErr"></p>
+              <button class="btn" type="submit">نشر التقييم الآن</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="filter-pills" id="reviewFilters" role="group" aria-label="تصفية التقييمات">
+              <button class="filter-pill" type="button" data-filter="الكل" aria-pressed="true">الكل</button>
+              <button class="filter-pill" type="button" data-filter="رعاية كبار السن" aria-pressed="false">رعاية كبار السن</button>
+              <button class="filter-pill" type="button" data-filter="غيار جرح أو عملية" aria-pressed="false">غيار الجروح</button>
+              <button class="filter-pill" type="button" data-filter="حقن ومحاليل وكانيولا" aria-pressed="false">حقن ومحاليل</button>
+              <button class="filter-pill" type="button" data-filter="قياس ضغط وسكر" aria-pressed="false">ضغط وسكر</button>
+            </div>
+
+            <div class="reviews-list" id="reviewsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Emergency Banner -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-kicker">أسئلة بتتسأل كتير</span>
+          <h2>كل التفاصيل واضحة قبل ما تحجز</h2>
+        </div>
+
+        <details class="faq"><summary>ينفع ألغي الحجز؟</summary><p>أيوه طبعاً. لو ألغيت قبل الميعاد بساعتين، مبلغ التأكيد (50 جنيه) بيرجعلك كامل.</p></details>
+        <details class="faq"><summary>مواعيد العمل إيه؟</summary><p>من 8 الصبح لـ 12 بالليل يومياً. بعد 12 بالليل بيكون حسب المتاح، كلّمنا الأول.</p></details>
+        <details class="faq"><summary>أقدر أطلب ممرضة لوالدتي؟</summary><p>أكيد. اختار «ممرضة» من قائمة «مين يزورك؟» في نموذج الحجز، وبنأكدلك فوراً إنها متاحة في الميعاد.</p></details>
+        <details class="faq"><summary>هل بتوضحوا سعر الزيارة قبل التحرك؟</summary><p>أيوه، الزيارة تبدأ من 150 جنيه، وبنأكدلك السعر النهائي بالتليفون قبل ما الممرض يتحرك. المستلزمات والأدوية تُحسب منفصلة.</p></details>
+
+        <div class="emergency-banner" role="alert">
+          <span>ألم في الصدر، ضيق نفس، نزيف شديد أو فقدان وعي: اتصل بالإسعاف 123 فوراً. ما تستناش زيارة منزلية.</span>
+          <a class="btn sm" style="background:var(--red);border-color:var(--red)" href="tel:123">اتصل بـ 123</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>ونس Care — ميت غمر</h3>
+          <p>خدمة تمريض منزلي موثوقة للأسر في ميت غمر ودقادوس ووسط البلد. بنوصلك أسرع وبسعر واضح قبل التحرك.</p>
+        </div>
+        <div>
+          <h3>التواصل المباشر</h3>
+          <p>مدير العمليات: <strong>أحمد شعيب</strong></p>
+          <p><a style="color:#f6c453;font-weight:700;text-decoration:none" href="tel:+201147597400"><bdi dir="ltr">01147597400</bdi></a></p>
+          <p><a style="color:#fff;text-decoration:underline" target="_blank" rel="noopener" href="https://wa.me/201147597400">راسلنا على واتساب</a></p>
+        </div>
+        <div>
+          <h3>نطاق التغطية</h3>
+          <p>شارع الحرية والمرور • مستشفى الكلى • ميدان المحطة • أحمد عرابي • شارع 26 يوليو • شارع الجيش وبرج الأطباء • دقادوس.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ونس Care للتمريض المنزلي — ميت غمر، الدقهلية</span>
+        <span id="backendStatusText">متصل بقاعدة البيانات الخلفية</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="mobile-bar" aria-label="إجراءات سريعة">
+    <a class="btn alt" href="#tracker">
+      <svg class="i"><use href="#i-pin"/></svg>
+      <span>تتبّع الممرض</span>
+    </a>
+    <a class="btn" href="tel:+201147597400">
+      <svg class="i"><use href="#i-phone"/></svg>
+      <span>اطلب الآن</span>
+    </a>
+  </div>
+
+  <!-- Live Operations Backend Dialog -->
+  <dialog class="ops-dialog" id="opsDialog" aria-labelledby="opsTitle">
+    <div class="ops-head">
+      <div>
+        <h3 id="opsTitle" style="margin:0">لوحة العمليات والطلبات (Back-End Live)</h3>
+        <span style="font-size:13px;color:var(--mute)">إدارة: أحمد شعيب — الطلبات المتسجلة وتحديث حالة الممرض</span>
+      </div>
+      <button class="btn ghost sm" type="button" id="closeOpsBtn" aria-label="إغلاق">
+        <svg class="i"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="ops-body" id="opsBody"></div>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
